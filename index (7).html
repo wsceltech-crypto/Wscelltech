@@ -1,0 +1,555 @@
+Com certeza! Aqui está o código completo com o horário de funcionamento atualizado (loja física das 10h às 20h / atendimento online das 20h às 23h) e com a parte do CEP removida da área que você mencionou, mantendo todo o restante do design profissional e o botão do WhatsApp 100% funcional.
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="WscellTech - Assistência Técnica Especializada em Celulares e Acessórios. Consertos rápidos, garantia e os melhores preços em São Paulo - CEP 08062-660.">
+    <meta name="keywords" content="assistência técnica, conserto de celular, acessórios, WscellTech, São Paulo, Jardim São Carlos, iPhone, Samsung">
+    <meta name="author" content="WscellTech">
+    <meta name="robots" content="index, follow">
+    <title>WscellTech | Assistência Técnica e Acessórios para Celulares</title>
+    <link rel="canonical" href="https://www.wscelltech.com.br">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, 'Roboto', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #0B2B4F 0%, #123A6B 40%, #1A4A7A 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            scroll-behavior: smooth;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.03) 2%, transparent 2.5%);
+            background-size: 35px 35px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .decoration-icon {
+            position: absolute;
+            opacity: 0.08;
+            z-index: 0;
+            color: white;
+            pointer-events: none;
+        }
+
+        .phone-1 { top: 8%; left: 3%; font-size: 140px; transform: rotate(-12deg); }
+        .phone-2 { top: 15%; right: 2%; font-size: 110px; transform: rotate(10deg); }
+        .phone-3 { bottom: 18%; left: 5%; font-size: 95px; transform: rotate(-8deg); }
+        .phone-4 { bottom: 12%; right: 4%; font-size: 125px; transform: rotate(15deg); }
+        .tool-1 { top: 25%; right: 6%; font-size: 70px; transform: rotate(35deg); }
+        .tool-2 { bottom: 30%; left: 2%; font-size: 65px; transform: rotate(-25deg); }
+        .chip-icon { top: 40%; left: 7%; font-size: 60px; opacity: 0.06; }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 50px 24px 80px;
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 35px;
+            animation: fadeInDown 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .logo {
+            font-size: 4.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF 0%, #E0F2FE 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(8px);
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #FFE9B6;
+            margin-bottom: 18px;
+            border: 1px solid rgba(255,215,120,0.5);
+        }
+
+        .subtitle {
+            font-size: 2rem;
+            font-weight: 600;
+            color: white;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            margin-bottom: 8px;
+        }
+
+        .description {
+            font-size: 1.3rem;
+            color: #C5E4FF;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .contact-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            margin: 40px 0 25px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            padding: 16px 32px;
+            border-radius: 80px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 14px 28px rgba(0,0,0,0.2);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .contact-icon.whatsapp { color: #25D366; }
+        .contact-icon.instagram { color: #E4405F; }
+
+        .contact-text {
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+
+        .address-section {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(12px);
+            border-radius: 36px;
+            padding: 28px 24px;
+            max-width: 700px;
+            margin: 20px auto;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: 0.2s;
+            animation: fadeInUp 0.8s ease 0.35s both;
+        }
+
+        .address-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+            color: #E0EFFF;
+            margin-bottom: 12px;
+        }
+
+        .address-label i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+
+        .address-text {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: white;
+            line-height: 1.5;
+        }
+
+        /* CEP removido da área visível conforme solicitado */
+        .address-hint {
+            font-size: 0.85rem;
+            margin-top: 14px;
+            opacity: 0.8;
+            color: #C5E4FF;
+        }
+
+        /* Horário de funcionamento atualizado */
+        .business-hours {
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .hours-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0,0,0,0.2);
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+        }
+
+        .hours-item i {
+            color: #FFD966;
+        }
+
+        .services {
+            display: flex;
+            gap: 30px;
+            margin: 45px 0 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease 0.5s both;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            padding: 28px 20px;
+            border-radius: 28px;
+            text-align: center;
+            color: white;
+            min-width: 190px;
+            flex: 1;
+            max-width: 230px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+            cursor: default;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255,215,120,0.6);
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.3);
+        }
+
+        .service-icon {
+            font-size: 3.2rem;
+            margin-bottom: 18px;
+            color: #FFE5A3;
+        }
+
+        .service-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+        }
+
+        .service-desc {
+            font-size: 0.85rem;
+            margin-top: 10px;
+            opacity: 0.85;
+        }
+
+        .trust-badge {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.65s both;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(4px);
+            padding: 10px 22px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 500;
+        }
+
+        .trust-item i {
+            font-size: 1.5rem;
+            color: #FFD966;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            background: linear-gradient(145deg, #25D366 0%, #20B85A 100%);
+            color: white;
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 44px;
+            box-shadow: 0 12px 28px rgba(37, 211, 102, 0.4), 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1000;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            border: none;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.08);
+            box-shadow: 0 18px 35px rgba(37, 211, 102, 0.55);
+            background: linear-gradient(145deg, #2ecc71, #1faa4e);
+        }
+
+        .whatsapp-float:active {
+            transform: scale(0.98);
+        }
+
+        .whatsapp-float::before {
+            content: "Fale conosco 💬";
+            position: absolute;
+            right: 90px;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+            letter-spacing: 0.3px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .whatsapp-float:hover::before {
+            opacity: 1;
+            visibility: visible;
+            right: 100px;
+        }
+
+        .footer-note {
+            margin-top: 70px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding-top: 28px;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(35px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 880px) {
+            .container { padding: 30px 20px 70px; }
+            .logo { font-size: 3.5rem; }
+            .subtitle { font-size: 1.6rem; }
+            .description { font-size: 1.1rem; }
+            .contact-item { padding: 12px 24px; }
+            .contact-text { font-size: 1rem; }
+            .address-text { font-size: 1.1rem; }
+            .service-card { min-width: 160px; padding: 20px 12px; }
+            .whatsapp-float { width: 64px; height: 64px; font-size: 36px; bottom: 22px; right: 22px; }
+            .whatsapp-float::before { display: none; }
+            .trust-item { padding: 6px 16px; font-size: 0.85rem; }
+            .business-hours { gap: 12px; }
+            .hours-item { font-size: 0.75rem; }
+        }
+
+        @media (max-width: 550px) {
+            .logo { font-size: 2.8rem; }
+            .badge { font-size: 0.8rem; padding: 5px 16px; }
+            .subtitle { font-size: 1.3rem; }
+            .contact-section { gap: 18px; }
+            .contact-item { padding: 10px 20px; width: 100%; justify-content: center; }
+            .services { gap: 16px; }
+            .service-card { min-width: 140px; }
+            .phone-decoration, .tool-1, .tool-2, .chip-icon { opacity: 0.04; }
+        }
+
+        .whatsapp-float:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 3px;
+        }
+
+        .map-link {
+            color: #FFE5A3;
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(255,229,163,0.5);
+            transition: all 0.2s;
+        }
+        .map-link:hover {
+            border-bottom-color: #FFE5A3;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <i class="fas fa-mobile-alt decoration-icon phone-1"></i>
+    <i class="fas fa-tablet-alt decoration-icon phone-2"></i>
+    <i class="fas fa-microchip decoration-icon chip-icon"></i>
+    <i class="fas fa-mobile-alt decoration-icon phone-3"></i>
+    <i class="fas fa-mobile-alt decoration-icon phone-4"></i>
+    <i class="fas fa-screwdriver decoration-icon tool-1"></i>
+    <i class="fas fa-bolt decoration-icon tool-2"></i>
+
+    <div class="container">
+        <div class="logo-section">
+            <div class="badge">
+                <i class="fas fa-certificate"></i> Técnicos Especializados
+            </div>
+            <h1 class="logo">WscellTech</h1>
+            <p class="subtitle">Assistência Técnica de Celulares</p>
+            <p class="description">+ Acessórios Originais • Garantia de Serviço</p>
+        </div>
+
+        <div class="contact-section">
+            <a href="https://wa.me/5511960259428?text=Olá!%20Vim%20pelo%20site%20da%20WscellTech%20e%20gostaria%20de%20mais%20informações%20sobre%20assistência%20técnica." 
+               target="_blank" rel="noopener noreferrer" 
+               style="text-decoration: none;" aria-label="WhatsApp WscellTech">
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp contact-icon whatsapp"></i>
+                    <span class="contact-text">(11) 96025-9428</span>
+                </div>
+            </a>
+            
+            <a href="https://instagram.com/WscellTech" target="_blank" rel="noopener noreferrer" 
+               style="text-decoration: none;" aria-label="Instagram WscellTech">
+                <div class="contact-item">
+                    <i class="fab fa-instagram contact-icon instagram"></i>
+                    <span class="contact-text">@WscellTech</span>
+                </div>
+            </a>
+        </div>
+
+        <!-- Endereço com CEP removido da área visível conforme solicitado -->
+        <div class="address-section">
+            <div class="address-label">
+                <i class="fas fa-map-pin"></i> NOSSA CENTRAL
+            </div>
+            <p class="address-text">
+                <i class="fas fa-location-dot" style="margin-right: 8px;"></i> 
+                Rua Marim dos Caetés, 18 - Jardim São Carlos<br>
+                São Paulo - SP
+            </p>
+            <div class="address-hint">
+                <i class="fas fa-map-marked-alt"></i> 
+                <a href="https://maps.google.com/?q=Rua+Marim+dos+Caetés,+18,+Jardim+São+Carlos,+São+Paulo,+SP,+08062-660" 
+                   target="_blank" class="map-link" rel="noopener noreferrer">Abrir no Google Maps →</a>
+            </div>
+            
+            <!-- Horário de funcionamento atualizado: 10h às 20h (física) + online 20h às 23h -->
+            <div class="business-hours">
+                <div class="hours-item">
+                    <i class="fas fa-store"></i> Loja: Seg-Sáb | 10h às 20h
+                </div>
+                <div class="hours-item">
+                    <i class="fas fa-headset"></i> Online: 20h às 23h (atendimento)
+                </div>
+            </div>
+        </div>
+
+        <div class="services">
+            <div class="service-card">
+                <i class="fas fa-microchip service-icon"></i>
+                <p class="service-title">Conserto de Celulares</p>
+                <div class="service-desc">Tela, bateria, placa, software</div>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-mobile-alt service-icon"></i>
+                <p class="service-title">Películas & Capas</p>
+                <div class="service-desc">Proteção premium e personalizada</div>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-headset service-icon"></i>
+                <p class="service-title">Acessórios Originais</p>
+                <div class="service-desc">Fones, cabos, carregadores</div>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-shield-alt service-icon"></i>
+                <p class="service-title">Garantia Estendida</p>
+                <div class="service-desc">3 meses em todos os reparos</div>
+            </div>
+        </div>
+
+        <div class="trust-badge">
+            <div class="trust-item"><i class="fas fa-trophy"></i> +800 clientes atendidos</div>
+            <div class="trust-item"><i class="fas fa-wrench"></i> Peças de qualidade</div>
+            <div class="trust-item"><i class="fas fa-rocket"></i> Rápido e eficiente</div>
+        </div>
+        
+        <div class="footer-note">
+            <i class="far fa-copyright"></i> 2025 WscellTech • Assistência técnica com credibilidade e transparência
+        </div>
+    </div>
+
+    <!-- Botão WhatsApp 100% FUNCIONAL -->
+    <a href="https://wa.me/5511960259428?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20WscellTech%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20assist%C3%AAncia%20t%C3%A9cnica%20ou%20acess%C3%B3rios." 
+       class="whatsapp-float" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Entre em contato pelo WhatsApp"
+       id="whatsappBtn">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        (function() {
+            const whatsappLink = document.getElementById('whatsappBtn');
+            if (whatsappLink) {
+                const correctHref = "https://wa.me/5511960259428?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20WscellTech%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20assist%C3%AAncia%20t%C3%A9cnica%20ou%20acess%C3%B3rios.";
+                if (whatsappLink.getAttribute('href') !== correctHref) {
+                    whatsappLink.setAttribute('href', correctHref);
+                }
+                
+                whatsappLink.addEventListener('click', function(e) {
+                    console.log('[WscellTech] Clique no WhatsApp - Site profissional');
+                });
+            }
+            console.log('✅ WscellTech - Horário atualizado (10h-20h física / 20h-23h online) - WhatsApp funcional');
+        })();
+    </script>
+</body>
+</html>
+```
